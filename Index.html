@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monthly Productivity Planner</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+  <h2>Monthly Productivity Planner</h2>
+
+  <div class="main">
+
+    <!-- LEFT -->
+    <div class="left">
+
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('progress', this)">Progress</button>
+        <button class="tab" onclick="showTab('analytics', this)">Analytics</button>
+        <button class="tab" onclick="showTab('tracker', this)">Monthly</button>
+      </div>
+
+      <!-- Progress -->
+      <div id="progress" class="tab-content active">
+        <div class="progress-container">
+          <div class="ring-glass"></div>
+          <svg width="140" height="140">
+            <circle cx="70" cy="70" r="60" class="bg-ring"></circle>
+            <circle cx="70" cy="70" r="60" class="progress-pending"></circle>
+            <circle cx="70" cy="70" r="60" class="progress-done"></circle>
+          </svg>
+          <div class="progress-text" id="progressPercent">0%</div>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div id="analytics" class="tab-content">
+        <canvas id="weeklyChart" width="260" height="180"></canvas>
+      </div>
+
+      <!-- Monthly Tracker -->
+      <div id="tracker" class="tab-content">
+        <table>
+          <tr>
+            <th>Habit</th>
+            <th>✔</th>
+          </tr>
+          <tbody id="habitTable"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+
+      <div class="stats">
+        <span>Total: <b id="total">0</b></span>
+        <span>Done: <b id="done">0</b></span>
+        <span>Pending: <b id="pending">0</b></span>
+      </div>
+
+      <div class="input-box">
+        <input id="taskInput" placeholder="Add topic / task">
+        <button class="add-btn" onclick="addTask()">ADD</button>
+      </div>
+
+      <ul id="taskList"></ul>
+
+      <button class="pdf-btn" onclick="exportPDF()">📄 Export PDF</button>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
